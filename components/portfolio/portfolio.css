@@ -764,6 +764,11 @@ body {
   overflow: hidden;
 }
 
+.pf-hero-depth {
+  position: absolute;
+  inset: 0;
+}
+
 .pf-hero-glow {
   position: absolute;
   top: calc(var(--h) * 0.4222 - 550px);
@@ -796,6 +801,20 @@ body {
   inset: 0;
   width: 100%;
   height: 100%;
+}
+
+.pf-portrait canvas {
+  position: absolute;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.pf-portrait[data-playing] canvas {
+  visibility: visible;
+}
+
+.pf-portrait[data-playing] :is(.pf-portrait-coarse, .pf-portrait-fine) {
+  visibility: hidden;
 }
 
 /* plus-lighter makes the crossfades sum correctly, with no dip halfway. */
@@ -1004,6 +1023,10 @@ body {
 
 .pf-line > span {
   display: block;
+}
+
+:is(.pf-testimonials, .pf-call) .pf-line {
+  margin-inline: auto;
 }
 
 .pf-h2 .pf-line > .is-1 {
@@ -1373,41 +1396,6 @@ body {
   }
 }
 
-/* Cards open from the bottom as they scroll in, with the case study reveal. */
-.pf-project {
-  --reveal: 1.1s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.pf-project[data-reveal='wait'] .pf-tile {
-  clip-path: inset(100% 0 0);
-}
-
-.pf-project[data-reveal='wait'] .pf-shot {
-  scale: 1.2;
-}
-
-.pf-project[data-reveal='wait'] .pf-caption {
-  opacity: 0;
-  translate: 0 24px;
-}
-
-.pf-project[data-reveal='in'] .pf-tile {
-  clip-path: inset(0);
-  transition: clip-path var(--reveal);
-}
-
-.pf-project[data-reveal='in'] .pf-shot {
-  transition:
-    transform 0.4s ease-out,
-    scale var(--reveal);
-}
-
-.pf-project[data-reveal='in'] .pf-caption {
-  transition:
-    opacity var(--reveal) 0.25s,
-    translate var(--reveal) 0.25s;
-}
-
 /* Motion tied to the scroll position itself. Everything rests exactly on the
    design: the heading once it is mid-screen, each card as it passes the middle. */
 @supports (animation-timeline: view()) {
@@ -1448,6 +1436,34 @@ body {
     .pf-work {
       --slide: 0.45;
     }
+  }
+}
+
+/* Leaving the hero, the portrait sinks slowly while the words move ahead of it. */
+@supports (animation-timeline: scroll()) {
+  .pf-hero-depth {
+    animation: pf-hero-sink linear both;
+    animation-timeline: scroll(root);
+    animation-range: 0 100svh;
+  }
+
+  .pf-hero-content {
+    animation: pf-hero-lift linear both;
+    animation-timeline: scroll(root);
+    animation-range: 0 100svh;
+  }
+}
+
+@keyframes pf-hero-sink {
+  to {
+    translate: 0 160px;
+  }
+}
+
+@keyframes pf-hero-lift {
+  to {
+    translate: 0 -70px;
+    opacity: 0.1;
   }
 }
 
@@ -2446,11 +2462,12 @@ body {
   background: color-mix(in srgb, var(--ember) calc(var(--heat, 0) * 100%), rgb(255 255 255 / 0.1));
 }
 
-.pf-contact[data-play='near'] .pf-call {
+.pf [data-play='near'] {
   cursor: grab;
 }
 
-.pf-contact[data-play='hold'] .pf-call {
+.pf [data-play='hold'],
+.pf [data-play='hold'] * {
   cursor: grabbing;
 }
 
@@ -2747,17 +2764,21 @@ body {
   left: calc(504 * var(--u));
 }
 
-.pf-case-gallery img {
-  width: 100%;
-  height: auto;
+.pf-case-shot {
   aspect-ratio: 420 / 300;
-  object-fit: cover;
   border-radius: 6px;
   background: #212120;
+  overflow: hidden;
 }
 
-.pf-case-gallery .is-large img {
+.pf-case-gallery .is-large .pf-case-shot {
   aspect-ratio: 720 / 500;
+}
+
+.pf-case-shot img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
 .pf-case-gallery figcaption {
@@ -3244,6 +3265,133 @@ body {
     font-size: 48px;
     line-height: 1;
   }
+}
+
+/* ── Moving in on scroll (see Reveals.tsx) ─────────────────── */
+
+.pf [data-reveal] {
+  --reveal: 1.1s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Headings: line by line from behind a mask. */
+[data-motion='lines'][data-reveal='wait'] .pf-line > span {
+  translate: 0 1.15em;
+}
+
+[data-motion='lines'][data-reveal='in'] .pf-line > span {
+  transition: translate var(--reveal) var(--wait);
+}
+
+[data-motion='lines'][data-reveal='in'] .pf-line + .pf-line > span {
+  transition-delay: calc(var(--wait) + 0.12s);
+}
+
+/* Small text, buttons and figures. */
+.pf :is([data-motion='rise'], [data-motion='edge'])[data-reveal='wait'] {
+  opacity: 0;
+  translate: 0 28px;
+}
+
+.pf :is([data-motion='rise'], [data-motion='edge'])[data-reveal='in'] {
+  transition:
+    opacity var(--reveal) var(--wait),
+    translate var(--reveal) var(--wait);
+}
+
+.pf .pf-wordmark[data-motion='edge'][data-reveal='wait'] {
+  opacity: 1;
+  translate: 0 85%;
+}
+
+.pf .pf-wordmark[data-motion='edge'][data-reveal='in'] {
+  transition: translate 1.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Certificates and degrees lift in one after another, badges turning into place. */
+.pf [data-motion='card'][data-reveal='wait'] {
+  opacity: 0;
+  translate: 0 72px;
+}
+
+.pf [data-motion='card'][data-reveal='in'] {
+  transition:
+    opacity var(--reveal) var(--wait),
+    translate var(--reveal) var(--wait);
+}
+
+[data-motion='card'][data-reveal='wait'] img {
+  scale: 0.4;
+  rotate: -40deg;
+}
+
+[data-motion='card'][data-reveal='in'] img {
+  transition:
+    scale var(--reveal) calc(var(--wait) + 0.15s),
+    rotate var(--reveal) calc(var(--wait) + 0.15s);
+}
+
+/* Ruled lists: the line draws across and the text comes up with it. */
+[data-motion='row'][data-reveal='wait'] {
+  clip-path: inset(-1px 100% -1px 0);
+}
+
+[data-motion='row'][data-reveal='wait'] > * {
+  opacity: 0;
+  translate: 0 32px;
+}
+
+[data-motion='row'][data-reveal='in'] {
+  clip-path: inset(-1px 0 -1px 0);
+  transition: clip-path var(--reveal) var(--wait);
+}
+
+[data-motion='row'][data-reveal='in'] > * {
+  transition:
+    opacity var(--reveal) var(--wait),
+    translate var(--reveal) var(--wait);
+}
+
+/* Pictures open from the bottom while the image inside settles, as on the case study pages. */
+[data-motion='open'][data-reveal='wait'] :is(.pf-tile, .pf-case-shot),
+:is(.pf-testimonial, .pf-ops-card)[data-reveal='wait'] {
+  clip-path: inset(100% 0 0);
+}
+
+[data-motion='open'][data-reveal='wait'] :is(.pf-shot, .pf-ops-shot, .pf-case-shot img) {
+  scale: 1.2;
+}
+
+[data-motion='open'][data-reveal='wait'] :is(.pf-caption, .pf-ops-caption, figcaption, blockquote, .pf-chips) {
+  opacity: 0;
+  translate: 0 24px;
+}
+
+[data-motion='open'][data-reveal='in'] :is(.pf-tile, .pf-case-shot),
+.pf :is(.pf-testimonial, .pf-ops-card)[data-reveal='in'] {
+  clip-path: inset(0);
+  transition: clip-path var(--reveal) var(--wait);
+}
+
+[data-motion='open'][data-reveal='in'] :is(.pf-shot, .pf-ops-shot, .pf-case-shot img) {
+  transition:
+    transform 0.4s ease-out,
+    scale var(--reveal) var(--wait);
+}
+
+[data-motion='open'][data-reveal='in'] :is(.pf-caption, .pf-ops-caption, figcaption, blockquote, .pf-chips) {
+  transition:
+    opacity var(--reveal) calc(var(--wait) + 0.25s),
+    translate var(--reveal) calc(var(--wait) + 0.25s);
+}
+
+/* The terminal prints its eleven lines one by one. */
+[data-motion='open'][data-reveal='wait'] .pf-terminal pre {
+  clip-path: inset(0 0 100% 0);
+}
+
+[data-motion='open'][data-reveal='in'] .pf-terminal pre {
+  clip-path: inset(0);
+  transition: clip-path 1.9s steps(12) calc(var(--wait) + 0.5s);
 }
 
 /* ── Retina screens round text to half pixels, so it needs less nudging ── */

@@ -21,9 +21,12 @@ export function Heading({ lead, rest, as: Tag = 'h2', className = 'pf-h2' }: {
 }) {
   return (
     <Tag className={className}>
-      {lead}
-      <br />
-      <span className="pf-dim">{rest}</span>
+      <span className="pf-line">
+        <span>{lead}</span>
+      </span>{' '}
+      <span className="pf-line pf-dim">
+        <span>{rest}</span>
+      </span>
     </Tag>
   );
 }

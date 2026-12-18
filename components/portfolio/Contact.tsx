@@ -12,9 +12,12 @@ export default function Contact() {
       <PixelMark />
       <div className="pf-call">
         <h2>
-          Got a product
-          <br />
-          to ship?
+          <span className="pf-line">
+            <span>Got a product</span>
+          </span>{' '}
+          <span className="pf-line">
+            <span>to ship?</span>
+          </span>
         </h2>
         <a className="pf-pill" href={`mailto:${EMAIL}`}>
           Write to me

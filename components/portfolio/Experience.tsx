@@ -1,4 +1,5 @@
 import { ROLES } from '@/app/data/portfolio';
+import CountUp from './CountUp';
 import Rows from './Rows';
 import { Eyebrow, Grain, Heading } from './primitives';
 
@@ -15,11 +16,15 @@ export default function Experience() {
           <dl className="pf-stats">
             <div>
               <dt className="pf-eyebrow">SHIPPING SINCE</dt>
-              <dd>2020</dd>
+              <dd>
+                <CountUp from={2008} to={2020} />
+              </dd>
             </div>
             <div>
               <dt className="pf-eyebrow">PRODUCTS SHIPPED</dt>
-              <dd>12</dd>
+              <dd>
+                <CountUp from={0} to={12} />
+              </dd>
             </div>
             <div>
               <dt className="pf-eyebrow">BASED IN</dt>

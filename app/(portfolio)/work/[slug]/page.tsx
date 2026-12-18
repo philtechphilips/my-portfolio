@@ -5,6 +5,7 @@ import type { CSSProperties } from 'react';
 import { CASE_STUDIES } from '@/app/data/case-studies';
 import DissolveLink, { BackToWork } from '@/components/portfolio/DissolveLink';
 import Nav from '@/components/portfolio/Nav';
+import Reveals from '@/components/portfolio/Reveals';
 import { Eyebrow, Grain } from '@/components/portfolio/primitives';
 
 interface Props {
@@ -41,6 +42,7 @@ export default async function CaseStudyPage({ params }: Props) {
   return (
     <>
       <Nav />
+      <Reveals key={`${slug}-reveals`} />
       <main key={slug} className="pf-case pf-dark">
         <Grain multiply />
         <header>
@@ -102,7 +104,9 @@ export default async function CaseStudyPage({ params }: Props) {
             const large = i === 0 || i === 3;
             return (
               <figure key={caption} className={large ? 'is-large' : undefined}>
-                <Image src={src} alt="" width={size[0]} height={size[1]} sizes={large ? '(max-width: 900px) 96vw, 1040px' : '(max-width: 900px) 96vw, 560px'} quality={90} />
+                <div className="pf-case-shot">
+                  <Image src={src} alt="" width={size[0]} height={size[1]} sizes={large ? '(max-width: 900px) 96vw, 1040px' : '(max-width: 900px) 96vw, 560px'} quality={90} />
+                </div>
                 <figcaption>{caption}</figcaption>
               </figure>
             );

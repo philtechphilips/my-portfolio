@@ -1,19 +1,13 @@
-import Image from 'next/image';
 import LiveSection from './LiveSection';
+import Portrait from './Portrait';
 import { Grain } from './primitives';
-
-const layer = { alt: '', width: 1600, height: 1600, sizes: '(max-height: 900px) 900px, 1080px', quality: 90 } as const;
 
 export default function Hero() {
   return (
     <LiveSection id="top" className="pf-hero pf-dark">
-      <div aria-hidden className="pf-hero-glow" />
-      <div className="pf-portrait" role="img" aria-label="Pixel portrait of Pelumi Isola">
-        <Image {...layer} className="pf-portrait-coarse" src="/images/portfolio/portrait-coarse.png" loading="eager" fetchPriority="high" />
-        <div className="pf-portrait-fine">
-          <Image {...layer} className="is-a pf-loop" src="/images/portfolio/portrait-fine-a.png" loading="eager" />
-          <Image {...layer} className="is-b pf-loop" src="/images/portfolio/portrait-fine-b.png" loading="eager" />
-        </div>
+      <div className="pf-hero-depth">
+        <div aria-hidden className="pf-hero-glow" />
+        <Portrait />
       </div>
       <div aria-hidden className="pf-hero-fade is-bottom" />
       <div aria-hidden className="pf-hero-fade is-left" />
