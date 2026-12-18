@@ -934,7 +934,6 @@ body {
   align-items: center;
   gap: 6px;
   padding: 8.45px 20px 9.55px 12px !important;
-  min-width: 217px;
   border: 1px solid rgb(255 255 255 / 0.16);
   border-radius: 999px;
   background: rgb(255 255 255 / 0.03);
@@ -954,11 +953,11 @@ body {
   position: absolute;
   inset: 6px;
   border-radius: 50%;
-  background: var(--green);
+  background: var(--ember);
 }
 
 .pf-status-dot span {
-  background: rgb(60 203 127 / 0.55);
+  background: rgb(232 84 42 / 0.55);
   animation: pf-pulse 1.55s ease-out infinite;
 }
 

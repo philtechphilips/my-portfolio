@@ -8,7 +8,7 @@ export const metadata: Metadata = {
     default: 'Pelumi Isola — Full-Stack Software Engineer',
     template: '%s | Pelumi Isola',
   },
-  description: 'Pelumi Isola is a security-focused full-stack software engineer with 6+ years of experience building scalable web applications. Specialized in React, Node.js, TypeScript, Laravel, PostgreSQL, and cloud infrastructure. Based in Lagos, Nigeria — open to remote work.',
+  description: 'Pelumi Isola is a security-focused full-stack software engineer with 6+ years of experience building scalable web applications. Specialized in React, Node.js, TypeScript, Laravel, PostgreSQL, and cloud infrastructure. Based in Lagos, Nigeria — open to new roles.',
   keywords: [
     'Pelumi Isola',
     'Full-Stack Developer',
@@ -63,7 +63,7 @@ export const metadata: Metadata = {
   twitter: {
     card: 'summary_large_image',
     title: 'Pelumi Isola — Full-Stack Software Engineer',
-    description: 'Security-focused full-stack engineer. React, Node.js, TypeScript, Laravel. Based in Lagos — open to remote.',
+    description: 'Security-focused full-stack engineer. React, Node.js, TypeScript, Laravel. Based in Lagos — open to new roles.',
     site: '@softwareengng',
     creator: '@softwareengng',
     images: ['/opengraph-image'],

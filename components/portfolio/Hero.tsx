@@ -35,7 +35,7 @@ export default function Hero() {
           <span aria-hidden className="pf-status-dot">
             <span className="pf-loop" />
           </span>
-          Available for remote roles
+          Available for new roles
         </p>
         <div aria-hidden className="pf-hero-rule" />
       </div>
