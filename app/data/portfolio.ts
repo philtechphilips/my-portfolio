@@ -103,18 +103,18 @@ export const TESTIMONIALS = [
       'Excellent communication skills and very understanding throughout the project. Able to develop solutions starting from basic ideas and turn them into well-structured implementations. Very strong in technology and has impressive UI/UX skills. Highly cooperative, professional, and easy to work with. Strongly recommended!',
   },
   {
-    initials: 'FC',
-    person: 'Freelance client',
-    role: 'Review 02',
-    quote:
-      'Working with Pelumi was an excellent experience. He is very easy to work with, communicates promptly, and always makes sure everything is clear before proceeding. The turnaround time was impressively fast without compromising quality, the results were exactly what I needed. I highly recommend him and will definitely work with him again in the future.',
-  },
-  {
-    initials: 'FC',
-    person: 'Freelance client',
-    role: 'Review 03',
+    initials: 'PS',
+    person: 'Philip Sidener',
+    role: 'Client, freelance project',
     quote:
       'Amazing freelancer who completed the job quickly and with impressive knowledge. Communicates well, delivers exactly what is needed, and goes above and beyond. I would absolutely love to work with them again.',
+  },
+  {
+    initials: 'I',
+    person: 'Isaiah',
+    role: 'Client, contract work',
+    quote:
+      'Working with Pelumi was an excellent experience. He is very easy to work with, communicates promptly, and always makes sure everything is clear before proceeding. The turnaround time was impressively fast without compromising quality, the results were exactly what I needed. I highly recommend him and will definitely work with him again in the future.',
   },
 ];
 
@@ -128,7 +128,7 @@ export interface Certification {
 
 export const CERTIFICATIONS: Certification[] = [
   { name: 'AWS Solutions Architect', issuer: 'Associate, Amazon Web Services', badge: '/images/portfolio/badge-aws-saa.png' },
-  { name: 'Terraform Associate', issuer: 'Associate, HashiCorp', badge: '/images/portfolio/badge-terraform.png' },
+  // { name: 'Terraform Associate', issuer: 'Associate, HashiCorp', badge: '/images/portfolio/badge-terraform.png' },
   { name: 'AWS Cloud Practitioner', issuer: 'Foundational, Amazon Web Services', badge: '/images/portfolio/badge-aws-ccp.png' },
 ];
 

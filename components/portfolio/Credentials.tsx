@@ -4,6 +4,8 @@ import LiveSection from './LiveSection';
 import Marquee from './Marquee';
 import { Arrow, Eyebrow, Grain, Heading } from './primitives';
 
+const certCount = ['No', 'One', 'Two', 'Three', 'Four', 'Five'][CERTIFICATIONS.length];
+
 export default function Credentials() {
   return (
     <LiveSection id="credentials" className="pf-credentials pf-light">
@@ -17,7 +19,7 @@ export default function Credentials() {
             <Eyebrow>CREDENTIALS</Eyebrow>
             <Heading lead="Certified and" rest="still learning" />
           </div>
-          <p className="pf-lead">Three cloud certifications, two distinction diplomas and a degree under way.</p>
+          <p className="pf-lead">{certCount} cloud certifications, two distinction diplomas and a degree under way.</p>
         </header>
         <ul className="pf-certs">
           {CERTIFICATIONS.map(({ name, issuer, badge, href }) => {

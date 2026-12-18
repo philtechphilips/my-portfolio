@@ -43,7 +43,7 @@ export default function Testimonials() {
             const state = i === tab.now ? 'in' : i === tab.from ? 'out' : 'off';
             return (
               <figure
-                key={t.role}
+                key={t.person}
                 className="pf-quote"
                 data-state={state}
                 aria-hidden={i !== tab.now}
@@ -62,7 +62,7 @@ export default function Testimonials() {
           <div className="pf-chips">
             {TESTIMONIALS.map((t, i) => (
               <button
-                key={t.role}
+                key={t.person}
                 type="button"
                 className="pf-chip"
                 aria-pressed={i === tab.now}
