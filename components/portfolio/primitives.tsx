@@ -1,5 +1,5 @@
-import { useId, type CSSProperties, type ReactNode } from 'react';
-import { LOGO_PIXELS, MARK_BLOCKS, MARK_DOTS } from './pixels';
+import { useId, type ReactNode } from 'react';
+import { LOGO_PIXELS } from './pixels';
 
 export function Grain({ multiply = false }: { multiply?: boolean }) {
   return <div aria-hidden className={`pf-grain${multiply ? ' is-multiply' : ''}`} />;
@@ -50,32 +50,5 @@ export function Logo() {
         ))}
       </g>
     </svg>
-  );
-}
-
-/** The large mark in the contact section: three frames of per-pixel shimmer. */
-export function PixelMark() {
-  const cells = [
-    ...MARK_DOTS.map((p) => ({ p, cls: 'pf-mark-dot' })),
-    ...MARK_BLOCKS.map((p) => ({ p, cls: 'pf-mark-block' })),
-  ].map(({ p: [c, r, a, b, d], cls }) => {
-    const steady = a === b && b === d;
-    const style = { '--c': c, '--r': r, '--a': a, '--b': b, '--d': d } as CSSProperties;
-    return <span key={`${c}-${r}`} className={`${cls}${steady ? '' : ' pf-mark-live pf-loop'}`} style={style} />;
-  });
-  return (
-    <div aria-hidden className="pf-mark">
-      {/* A still, blurred copy stands in for the glow so it is only rasterised once. */}
-      <div className="pf-mark-glow">
-        {[...MARK_DOTS, ...MARK_BLOCKS].map(([c, r], i) => (
-          <span
-            key={`${c}-${r}`}
-            className={i < MARK_DOTS.length ? 'pf-mark-dot' : 'pf-mark-block'}
-            style={{ '--c': c, '--r': r } as CSSProperties}
-          />
-        ))}
-      </div>
-      {cells}
-    </div>
   );
 }

@@ -1,7 +1,8 @@
 import { EMAIL, SECTIONS, SOCIALS } from '@/app/data/portfolio';
 import JumpLink from './JumpLink';
 import LiveSection from './LiveSection';
-import { Grain, Logo, PixelMark } from './primitives';
+import PixelMark from './PixelMark';
+import { Grain, Logo } from './primitives';
 
 export default function Contact() {
   return (

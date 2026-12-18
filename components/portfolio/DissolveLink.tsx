@@ -11,6 +11,14 @@ const opensElsewhere = (e: MouseEvent) => e.metaKey || e.ctrlKey || e.shiftKey |
 export function RouteWatcher() {
   const path = usePathname();
   useEffect(() => arrive(path), [path]);
+  useEffect(() => {
+    const back = () => {
+      if (visit.path === '/') visit.y = window.scrollY;
+      visit.returning = true;
+    };
+    window.addEventListener('popstate', back);
+    return () => window.removeEventListener('popstate', back);
+  }, []);
   return null;
 }
 
@@ -19,6 +27,7 @@ export default function DissolveLink({ href, ...rest }: Omit<ComponentProps<type
   const handleClick = (e: MouseEvent<HTMLAnchorElement>) => {
     if (opensElsewhere(e)) return;
     e.preventDefault();
+    if (visit.path === '/') visit.y = window.scrollY;
     dissolve(() => router.push(href));
   };
   return <Link href={href} onClick={handleClick} {...rest} />;

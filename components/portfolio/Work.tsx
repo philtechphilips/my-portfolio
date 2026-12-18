@@ -41,6 +41,7 @@ function Card({ item }: { item: WorkItem }) {
 
 export default function Work() {
   const [all, setAll] = useState(false);
+  const ref = useRef<HTMLElement>(null);
   const moreRef = useRef<HTMLDivElement>(null);
   const total = WORK.length + MORE_WORK.length;
 
@@ -48,8 +49,37 @@ export default function Work() {
     if (all) moreRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }, [all]);
 
+  // Cards still out of sight wait behind their frames and open as they scroll in.
+  // Anything already on screen stays as it is, so coming back from a case study is calm.
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const { target, isIntersecting } of entries) {
+          if (!isIntersecting) continue;
+          (target as HTMLElement).dataset.reveal = 'in';
+          io.unobserve(target);
+        }
+      },
+      { rootMargin: '0px 0px -14% 0px' },
+    );
+    // Leaves the browser time to restore the scroll position first.
+    const id = setTimeout(() => {
+      ref.current?.querySelectorAll<HTMLElement>('.pf-project').forEach((card) => {
+        const { top, bottom, height } = card.getBoundingClientRect();
+        if (height && top < window.innerHeight && bottom > 0) return;
+        card.dataset.reveal = 'wait';
+        io.observe(card);
+      });
+    }, 300);
+    return () => {
+      clearTimeout(id);
+      io.disconnect();
+    };
+  }, []);
+
   return (
-    <section id="work" className="pf-work pf-light">
+    <section ref={ref} id="work" className="pf-work pf-light">
       <Grain multiply />
       <div className="pf-shell">
         <LiveSection as="header">
