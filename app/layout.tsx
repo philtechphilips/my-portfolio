@@ -50,14 +50,6 @@ export const metadata: Metadata = {
     title: 'Pelumi Isola — Full-Stack Software Engineer',
     description: 'Security-focused full-stack software engineer with 6+ years building scalable applications. React, Node.js, TypeScript, Laravel, PostgreSQL.',
     siteName: 'Pelumi Isola',
-    images: [
-      {
-        url: '/opengraph-image',
-        width: 1200,
-        height: 630,
-        alt: 'Pelumi Isola — Full-Stack Software Engineer',
-      },
-    ],
   },
   twitter: {
     card: 'summary_large_image',
@@ -65,7 +57,6 @@ export const metadata: Metadata = {
     description: 'Security-focused full-stack engineer. React, Node.js, TypeScript, Laravel. Based in Lagos — open to new roles.',
     site: '@softwareengng',
     creator: '@softwareengng',
-    images: ['/opengraph-image'],
   },
   category: 'technology',
 };
