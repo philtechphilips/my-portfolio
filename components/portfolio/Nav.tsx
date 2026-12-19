@@ -1,7 +1,7 @@
 'use client';
 
 import { usePathname } from 'next/navigation';
-import { useEffect, useState } from 'react';
+import { useEffect, useState, type CSSProperties } from 'react';
 import { SECTIONS } from '@/app/data/portfolio';
 import JumpLink from './JumpLink';
 import { Grain, Logo } from './primitives';
@@ -22,19 +22,24 @@ export default function Nav() {
 
   useEffect(() => {
     if (!open) return;
-    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setOpen(false);
+    const close = () => setOpen(false);
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && close();
+    const wide = window.matchMedia('(min-width: 901px)');
     document.body.style.overflow = 'hidden';
     window.addEventListener('keydown', onKey);
+    wide.addEventListener('change', close);
     return () => {
       document.body.style.overflow = '';
       window.removeEventListener('keydown', onKey);
+      wide.removeEventListener('change', close);
     };
   }, [open]);
 
   const close = () => setOpen(false);
 
   return (
-    <header className={`pf-nav${home ? '' : ' is-still'}`} data-solid={!home || scrolled || open}>
+    <header className={`pf-nav${home ? '' : ' is-still'}`} data-solid={!home || scrolled || open} data-menu={open ? 'open' : 'closed'}>
+      <div aria-hidden className="pf-menu-scrim" onClick={close} />
       <div className="pf-nav-ground">
         <Grain />
       </div>
@@ -65,9 +70,10 @@ export default function Nav() {
           </JumpLink>
         </div>
       </nav>
-      <div id="pf-menu" className="pf-menu" hidden={!open}>
-        {LINKS.map(({ id, label }) => (
-          <JumpLink key={id} to={id} onClick={close}>
+      <div id="pf-menu" className="pf-menu">
+        <Grain />
+        {LINKS.map(({ id, label }, i) => (
+          <JumpLink key={id} to={id} style={{ '--i': i } as CSSProperties} onClick={close}>
             {label}
           </JumpLink>
         ))}

@@ -718,23 +718,78 @@ body {
   display: none;
 }
 
+/* The menu hangs from the nav as one panel, over a dimmed but visible page. */
 .pf-menu {
-  position: fixed;
-  inset: 96px 0 0;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  padding: 32px var(--edge);
-  font-size: 44px;
+  --row: clamp(46px, 7.6svh, 64px);
+  position: absolute;
+  inset: 96px 0 auto;
+  max-height: calc(100svh - 96px);
+  padding: 4px var(--edge) 12px;
+  border-bottom: 1px solid rgb(255 255 255 / 0.12);
+  font-size: calc(var(--row) * 0.46);
   font-weight: 300;
-  line-height: 1.2;
-  letter-spacing: -0.035em;
-  background: var(--ink);
-  overflow-y: auto;
+  letter-spacing: -0.02em;
+  background: #1a1a19;
+  overflow: hidden auto;
+  clip-path: inset(0 0 100%);
+  visibility: hidden;
+  transition:
+    clip-path 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+    visibility 0.45s;
 }
 
-.pf-menu[hidden] {
-  display: none;
+.pf-menu a {
+  position: relative;
+  display: block;
+  line-height: var(--row);
+  border-top: 1px solid rgb(255 255 255 / 0.12);
+  opacity: 0;
+  translate: 0 -14px;
+  transition:
+    opacity 0.3s ease-out,
+    translate 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.pf-menu-scrim {
+  position: fixed;
+  inset: 0;
+  background: rgb(10 10 9 / 0.55);
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.35s ease-out,
+    visibility 0.35s;
+}
+
+[data-menu='open'] .pf-menu {
+  clip-path: inset(0);
+  visibility: visible;
+}
+
+[data-menu='open'] .pf-menu a {
+  opacity: 1;
+  translate: none;
+  transition-delay: calc(0.05s + var(--i) * 0.035s);
+}
+
+[data-menu='open'] .pf-menu-scrim {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* A phone on its side has no height to spare, so the links sit three across. */
+@media (max-height: 500px) {
+  .pf-menu {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (min-width: 901px) {
+  .pf-menu,
+  .pf-menu-scrim {
+    display: none;
+  }
 }
 
 @keyframes pf-appear {
@@ -2400,8 +2455,9 @@ body {
 
 .pf-contact {
   overflow: hidden;
-  /* Room for the wordmark, whose size follows the window. */
-  padding-bottom: calc(107px + 227 / 1440 * 100vw);
+  /* The wordmark spans the page margins, and the padding leaves room for it. */
+  --mark: calc(min(100vw - 2 * var(--gutter), 1224px) * 0.174);
+  padding-bottom: calc(145px + 0.75 * var(--mark));
 }
 
 .pf-ember-field {
@@ -2555,15 +2611,22 @@ body {
   color: rgb(255 255 255 / 0.7);
 }
 
+/* Lit along the top, melting into the ember below. */
 .pf-wordmark {
   position: absolute;
-  bottom: calc(-25 / 1440 * 100vw);
-  left: calc(50% - 0.015em);
-  font-size: 17.5vw;
+  bottom: 0;
+  left: calc(50% - 0.0245em);
+  height: 0.9em;
+  padding-inline: 0.05em;
+  font-size: var(--mark);
   font-weight: 300;
   line-height: 1;
   letter-spacing: -0.03em;
   white-space: nowrap;
+  color: transparent;
+  background: linear-gradient(rgb(255 255 255 / 0.55) 0.15em, rgb(255 255 255 / 0.2) 0.6em, rgb(255 255 255 / 0.08) 0.86em);
+  -webkit-background-clip: text;
+  background-clip: text;
   transform: translateX(-50%);
 }
 
@@ -3162,7 +3225,7 @@ body {
   }
 
   .pf-contact {
-    padding-bottom: calc(72px + 227 / 1440 * 100vw);
+    padding-bottom: calc(88px + 0.75 * var(--mark));
   }
 
   .pf-footer-nav {
@@ -3384,6 +3447,21 @@ body {
   }
 }
 
+/* The smallest phones: the nav buttons tighten, then the name gives way to the mark. */
+@media (max-width: 380px) {
+  .pf .pf-nav-end .pf-pill {
+    min-width: 0;
+    padding-inline: 16px;
+  }
+}
+
+@media (max-width: 340px) {
+  .pf-nav .pf-brand span {
+    position: absolute;
+    clip-path: inset(50%);
+  }
+}
+
 /* Once the columns have stacked, everything sits on the centre line. Arrows
    keep the right edge, out of the way of the text. */
 @media (max-width: 900px) {
@@ -3411,10 +3489,6 @@ body {
 
   .pf :is(.pf-h2, .pf-h3, h1) .pf-line {
     margin-inline: auto;
-  }
-
-  .pf-menu {
-    align-items: center;
   }
 
   .pf-work header .pf-pill {
