@@ -1,4 +1,5 @@
 import { ImageResponse } from 'next/og';
+import { SITE_NAME } from './data/site';
 
 export const alt = 'Pelumi Isola — Full-Stack Software Engineer';
 export const size = { width: 1200, height: 630 };
@@ -51,7 +52,7 @@ export default function OgImage() {
 
         {/* Domain */}
         <div style={{ position: 'absolute', bottom: 60, right: 96, fontSize: 14, color: '#656464', letterSpacing: '0.1em' }}>
-          pelumiisola.dev
+          {SITE_NAME}
         </div>
       </div>
     ),

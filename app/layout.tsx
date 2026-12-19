@@ -1,6 +1,5 @@
 import type { Metadata } from 'next';
-
-const baseUrl = 'https://pelumiisola.dev';
+import { SITE_URL as baseUrl } from './data/site';
 
 export const metadata: Metadata = {
   metadataBase: new URL(baseUrl),
