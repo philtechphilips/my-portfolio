@@ -21,7 +21,7 @@ export default function Loader() {
   if (skip) return <div hidden className="pf-loader-skipped" />;
 
   return (
-    <div aria-hidden className="pf-loader">
+    <div aria-hidden data-nosnippet className="pf-loader">
       <Grain multiply />
       <svg className="pf-loader-rings" viewBox="0 0 520 520" fill="none">
         {RINGS.map(({ r, turn }, i) => (

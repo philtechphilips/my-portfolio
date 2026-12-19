@@ -3,7 +3,10 @@ import Image from 'next/image';
 import { notFound } from 'next/navigation';
 import type { CSSProperties } from 'react';
 import { CASE_STUDIES } from '@/app/data/case-studies';
+import { caseSchema } from '@/app/data/schema';
+import { NAME, SITE_URL, UPDATED } from '@/app/data/site';
 import DissolveLink, { BackToWork } from '@/components/portfolio/DissolveLink';
+import JsonLd from '@/components/portfolio/JsonLd';
 import Nav from '@/components/portfolio/Nav';
 import Reveals from '@/components/portfolio/Reveals';
 import { Eyebrow, Grain } from '@/components/portfolio/primitives';
@@ -22,13 +25,26 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const study = CASE_STUDIES.find((c) => c.slug === slug);
   if (!study) return {};
-  const title = `${study.title.join(' ')}: case study`;
+  const { title, description } = study.seo;
+  const [width, height] = study.hero.size;
+  const images = [{ url: study.hero.src, width, height, alt: `${study.name}, the finished design` }];
   return {
     title,
-    description: study.intro,
+    description,
     alternates: { canonical: `/work/${slug}` },
-    openGraph: { type: 'article', url: `/work/${slug}`, title, description: study.intro, images: [study.hero.src] },
-    twitter: { card: 'summary_large_image', title, description: study.intro, images: [study.hero.src] },
+    openGraph: {
+      type: 'article',
+      url: `/work/${slug}`,
+      siteName: NAME,
+      locale: 'en_US',
+      title,
+      description,
+      images,
+      publishedTime: study.published,
+      modifiedTime: UPDATED,
+      authors: [SITE_URL],
+    },
+    twitter: { card: 'summary_large_image', site: '@softwareengng', creator: '@softwareengng', title, description, images },
   };
 }
 
@@ -41,6 +57,7 @@ export default async function CaseStudyPage({ params }: Props) {
 
   return (
     <>
+      <JsonLd data={caseSchema(study)} />
       <Nav />
       <Reveals key={`${slug}-reveals`} />
       <main key={slug} className="pf-case pf-dark">
@@ -105,7 +122,7 @@ export default async function CaseStudyPage({ params }: Props) {
             return (
               <figure key={caption} className={large ? 'is-large' : undefined}>
                 <div className="pf-case-shot">
-                  <Image src={src} alt="" width={size[0]} height={size[1]} sizes={large ? '(max-width: 900px) 96vw, 1040px' : '(max-width: 900px) 96vw, 560px'} quality={90} />
+                  <Image src={src} alt={`${study.name}: ${caption}`} width={size[0]} height={size[1]} sizes={large ? '(max-width: 900px) 96vw, 1040px' : '(max-width: 900px) 96vw, 560px'} quality={90} />
                 </div>
                 <figcaption>{caption}</figcaption>
               </figure>

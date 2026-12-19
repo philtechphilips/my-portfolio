@@ -14,13 +14,14 @@ export default function Hero() {
       <Grain />
       <div className="pf-shell pf-hero-content">
         <h1>
+          <span className="pf-sr-only">Pelumi Isola, full-stack and DevOps engineer: </span>
           <span className="pf-hero-lead">
             End-to-end engineering
             <span aria-hidden className="pf-accent pf-loop" />
-          </span>
+          </span>{' '}
           <br />
           <span className="pf-dim">
-            from the first pixel
+            from the first pixel{' '}
             <br />
             to production
           </span>

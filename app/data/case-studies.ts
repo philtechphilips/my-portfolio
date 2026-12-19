@@ -11,6 +11,9 @@ export interface CaseStudy {
   name: string;
   kind: string;
   title: [string, string];
+  /** For the browser tab, search results and shared links. */
+  seo: { title: string; description: string };
+  published: string;
   intro: string;
   /** `width` is the column's width in the design. */
   meta: { label: string; value: string; width: number; href?: string }[];
@@ -29,6 +32,11 @@ export const CASE_STUDIES: CaseStudy[] = [
     name: 'Ṣùkúù',
     kind: 'Product design',
     title: ['Ṣùkúù,', 'school on WhatsApp'],
+    seo: {
+      title: 'Ṣùkúù (Sukuu) case study: school on WhatsApp',
+      description: 'How Pelumi Isola designed the landing page for Ṣùkúù (Sukuu), an AI that runs a school from WhatsApp in English, Yoruba, Igbo, Hausa and Pidgin.',
+    },
+    published: '2026-12-18',
     intro:
       'Ṣùkúù lets a school run itself from WhatsApp, with an AI that understands English, Yoruba, Igbo, Hausa and Pidgin. I designed the landing page to make that feel simple, local and trustworthy, and to show that every school can make it its own.',
     meta: [
@@ -56,6 +64,11 @@ export const CASE_STUDIES: CaseStudy[] = [
     name: 'This portfolio',
     kind: 'Design & build',
     title: ['This portfolio,', 'end to end'],
+    seo: {
+      title: 'Portfolio case study: design, build and motion',
+      description: 'How Pelumi Isola designed and built pelumiisola.tech from a blank file: one ember accent, a pixel π mark, and motion that feels considered.',
+    },
+    published: '2026-12-18',
     intro:
       'My own site, rebuilt from a blank file to show the whole range of what I do: frontend, backend and cloud/DevOps. Black, grey and one ember accent, a pixel π mark, and motion that feels considered rather than busy.',
     meta: [

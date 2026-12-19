@@ -18,7 +18,7 @@ interface Props {
 export default function Marquee({ items, separator, duration, gap, reverse, className = '' }: Props) {
   const style = { '--dur': `${duration}s`, '--gap': `${gap}px`, '--copies': COPIES } as CSSProperties;
   return (
-    <div className={`pf-marquee ${className}`} style={style}>
+    <div data-nosnippet className={`pf-marquee ${className}`} style={style}>
       <div className={`pf-marquee-track pf-loop${reverse ? ' is-reverse' : ''}`}>
         {Array.from({ length: COPIES }, (_, i) => (
           <div key={i} className="pf-marquee-set" aria-hidden={i > 0}>

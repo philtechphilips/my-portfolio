@@ -13,7 +13,7 @@ function Card({ item }: { item: WorkItem }) {
   const body = (
     <>
       <div className="pf-tile">
-        <Image className="pf-shot" src={item.src} alt="" width={1920} height={1200} sizes={`(max-width: 700px) 80vw, ${Math.ceil(w * 0.86)}px`} />
+        <Image className="pf-shot" src={item.src} alt={`${item.name} website`} width={1920} height={1200} sizes={`(max-width: 700px) 80vw, ${Math.ceil(w * 0.86)}px`} />
         <Grain />
       </div>
       <div className="pf-caption">

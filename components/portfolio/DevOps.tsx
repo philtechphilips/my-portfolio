@@ -46,7 +46,7 @@ export default function DevOps() {
             <a className="pf-ops-card" href={VPSPILOT_URL} target="_blank" rel="noopener noreferrer">
               <div className="pf-ops-tile">
                 <div aria-hidden className="pf-hill pf-ops-hill" />
-                <Image className="pf-ops-shot" src="/images/vpspilot.png" alt="" width={1920} height={1200} sizes="(max-width: 900px) 90vw, 620px" />
+                <Image className="pf-ops-shot" src="/images/vpspilot.png" alt="VPSPilot website" width={1920} height={1200} sizes="(max-width: 900px) 90vw, 620px" />
                 <Grain />
               </div>
               <Caption
