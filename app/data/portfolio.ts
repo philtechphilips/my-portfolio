@@ -88,18 +88,20 @@ export const WORK: WorkItem[] = [
   { name: 'Firacard', stack: 'Next.js, Node.js', src: '/images/firacard.png', href: 'https://firacard.com/', at: [0, 2390, 400, 257] },
 ];
 
-/** The rest, revealed by the "All projects" button. Newest first, in two runs of five. */
+/** The rest, revealed by the "All projects" button. Newest first; the big slots go to the busiest screens. */
 export const MORE_WORK: WorkItem[] = [
-  { name: 'Aralya', stack: 'Next.js, Vercel', src: '/images/aralya.png', href: 'https://www.aralya.ph/', at: [0, 0, 720, 457] },
+  { name: 'The Iris Co.', stack: 'Laravel, Alpine.js', src: '/images/theirisco.png', href: 'https://theirisco.africa/', at: [0, 0, 720, 457] },
   { name: 'Scan If Hurt', stack: 'React, Vite, Supabase', src: '/images/scanifhurt.png', href: 'https://admin.scanifhurt.com/', at: [824, 160, 400, 257] },
   { name: 'Ruthless Engine', stack: 'Next.js, Node.js', src: '/images/ruthless-engine.png', href: 'https://engine.ruthlesstalent.com/', at: [0, 620, 400, 257] },
-  { name: 'CreatorXDeal', stack: 'Next.js, Node.js', src: '/images/creatorxdeal.png', href: 'https://www.creatorxdeal.com/', at: [504, 580, 720, 457] },
+  { name: 'Visibill Hub', stack: 'Laravel, Alpine.js', src: '/images/visibillhub.png', href: 'https://www.visibillhub.com/', at: [504, 580, 720, 457] },
   { name: 'Pagio CRM', stack: 'Next.js', src: '/images/pagio-crm.png', href: 'https://crm-pagio.co.uk/', at: [104, 1000, 300, 195] },
-  { name: 'Square Angle', stack: 'Laravel, Alpine.js', src: '/images/squareangle.png', href: 'https://squareangle.nl/', at: [504, 1200, 720, 457] },
-  { name: 'Peoples Advisor', stack: 'Laravel, Tailwind CSS', src: '/images/peoplesadvisor.png', href: 'https://www.peopleadvisor.org/', at: [0, 1360, 400, 257] },
-  { name: '69 Entertainment', stack: 'Laravel, Alpine.js, MySQL', src: '/images/69entertainment.png', href: 'https://69entertainment.com/', at: [824, 1820, 400, 257] },
-  { name: '69 Agency', stack: 'Laravel, Alpine.js, MySQL', src: '/images/69agency.png', href: 'https://69agency.co.uk/', at: [0, 1780, 720, 457] },
+  { name: 'Aralya', stack: 'Next.js, Vercel', src: '/images/aralya.png', href: 'https://www.aralya.ph/', at: [504, 1200, 720, 457] },
+  { name: 'CreatorXDeal', stack: 'Next.js, Node.js', src: '/images/creatorxdeal.png', href: 'https://www.creatorxdeal.com/', at: [0, 1360, 400, 257] },
+  { name: 'Peoples Advisor', stack: 'Laravel, Tailwind CSS', src: '/images/peoplesadvisor.png', href: 'https://www.peopleadvisor.org/', at: [824, 1820, 400, 257] },
+  { name: 'Square Angle', stack: 'Laravel, Alpine.js', src: '/images/squareangle.png', href: 'https://squareangle.nl/', at: [0, 1780, 720, 457] },
   { name: 'Agape Baptist College', stack: 'React, Laravel, MySQL', src: '/images/agape.png', href: 'https://www.agapebaptistcollege.com.ng/', at: [820, 2200, 300, 195] },
+  { name: '69 Agency', stack: 'Laravel, Alpine.js, MySQL', src: '/images/69agency.png', href: 'https://69agency.co.uk/', at: [496, 2510, 520, 332] },
+  { name: '69 Entertainment', stack: 'Laravel, Alpine.js, MySQL', src: '/images/69entertainment.png', href: 'https://69entertainment.com/', at: [0, 2485, 400, 257] },
 ];
 
 export const TESTIMONIALS = [

@@ -74,7 +74,7 @@ export default function Work() {
           </div>
         </div>
         <div id="pf-more-work" ref={moreRef} className="pf-projects is-more" hidden={!all}>
-          <div className="pf-projects-canvas" style={{ '--rows': 2450 } as CSSProperties}>
+          <div className="pf-projects-canvas" style={{ '--rows': 2897 } as CSSProperties}>
             {MORE_WORK.map((item) => (
               <Card key={item.name} item={item} />
             ))}
