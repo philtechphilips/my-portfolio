@@ -1159,7 +1159,8 @@ body {
   gap: 6px;
   height: max-content;
   padding-bottom: 6px;
-  animation: pf-wall 46s linear infinite;
+  /* 11.5s per screen, so the speed holds as columns grow. */
+  animation: pf-wall 57.5s linear infinite;
 }
 
 .pf-wall-column.is-2 {
