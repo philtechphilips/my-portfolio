@@ -1,116 +1,116 @@
 'use client';
 
-import { useEffect, useRef, useState, type CSSProperties } from 'react';
+import { useEffect, useRef, useState, type PointerEvent } from 'react';
 import { MILESTONES } from '@/app/data/portfolio';
+import { createTile, type Tile, type TileState } from './storyTiles';
 
-const HOLD = 2200;
-const MOVE = 800;
+/** Seconds a step stays lit, and the packet's ride to the next one. */
+const HOLD = 2.8;
+const MOVE = 0.7;
 
-/** On narrow screens every step carries its own block, at this share of the stack's size. */
-const NODE = 0.42;
+const LAST = MILESTONES.length - 1;
 
-/** Size, top and radius of each block in the stack, and the length of its link line. */
-const BLOCKS = [
-  { size: 96, top: 0, radius: 23, line: 114 },
-  { size: 132, top: 72, radius: 32, line: 96 },
-  { size: 168, top: 180, radius: 40, line: 78 },
-  { size: 124, top: 324, radius: 30, line: 100 },
-  { size: 196, top: 424, radius: 47, line: 64 },
-];
+const stateOf = (i: number, step: number): TileState => (i === step ? 'now' : i < step ? 'done' : 'next');
+const clamp = (n: number) => Math.max(0, Math.min(1, n));
+const easeInOut = (p: number) => (p < 0.5 ? 2 * p * p : 1 - (2 - 2 * p) ** 2 / 2);
 
+/** The pipeline: a packet runs down the wire and brings each step's picture to life. */
 export default function Story() {
-  const ref = useRef<HTMLDivElement>(null);
-  const [live, setLive] = useState(false);
+  const ref = useRef<HTMLOListElement>(null);
+  const tiles = useRef<Tile[]>([]);
+  /** Where the pipeline is: the lit step, seconds spent on it, and the step being hovered. */
+  const run = useRef<{ step: number; spent: number; held: number | null }>({ step: 0, spent: 0, held: null });
   const [step, setStep] = useState(0);
-  const [narrow, setNarrow] = useState(false);
 
   useEffect(() => {
-    const query = window.matchMedia('(max-width: 900px)');
-    const update = () => setNarrow(query.matches);
-    update();
-    query.addEventListener('change', update);
-    return () => query.removeEventListener('change', update);
-  }, []);
+    const list = ref.current;
+    if (!list) return;
+    const items = Array.from(list.children) as HTMLElement[];
+    const wires = items.slice(0, LAST).map((item) => item.querySelector<HTMLElement>('.pf-wire'));
+    tiles.current = Array.from(list.querySelectorAll('canvas'), createTile);
 
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    const io = new IntersectionObserver(([entry]) => setLive(entry.isIntersecting));
-    io.observe(el);
-    return () => io.disconnect();
-  }, []);
+    const narrow = window.matchMedia('(max-width: 900px)');
+    const calm = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let frame = 0;
+    let last = 0;
 
-  useEffect(() => {
-    if (!live) return;
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      setStep(BLOCKS.length - 1);
-      return;
-    }
-    if (narrow) return;
-    const id = setTimeout(() => setStep((s) => (s + 1) % BLOCKS.length), HOLD + MOVE);
-    return () => clearTimeout(id);
-  }, [live, step, narrow]);
-
-  // On narrow screens the steps fill more than a phone, so the reader drives:
-  // each wire fills as it scrolls up the page, and a full one lights the next step.
-  useEffect(() => {
-    const el = ref.current;
-    if (!el || !live || !narrow) return;
-    const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const wires = Array.from(el.querySelectorAll<HTMLElement>('.pf-wire'));
-    const follow = () => {
-      const reading = still ? Infinity : window.innerHeight * 0.6;
-      const fills = wires.map((wire) => {
-        const { top, height } = wire.getBoundingClientRect();
-        return Math.max(0, Math.min(1, (reading - top) / height));
-      });
-      wires.forEach((wire, i) => wire.parentElement?.style.setProperty('--fill', String(fills[i])));
-      setStep(fills.filter((fill) => fill === 1).length);
+    const go = (next: number) => {
+      const now = run.current;
+      if (now.step === next) return;
+      now.step = next;
+      now.spent = 0;
+      setStep(next);
     };
-    follow();
-    window.addEventListener('scroll', follow, { passive: true });
-    window.addEventListener('resize', follow);
+
+    const tick = (time: number) => {
+      const now = run.current;
+      const dt = Math.min(0.05, (time - last) / 1000);
+      last = time;
+      let fills: number[];
+
+      if (calm.matches) {
+        fills = wires.map(() => 1);
+        go(LAST);
+      } else if (narrow.matches) {
+        // The steps fill more than a phone, so there the reader drives: each wire
+        // fills as it scrolls up the page, and a full one lights the next step.
+        fills = wires.map((wire) => {
+          const { top, height } = wire!.getBoundingClientRect();
+          return clamp((window.innerHeight * 0.6 - top) / height);
+        });
+        go(fills.filter((fill) => fill === 1).length);
+      } else {
+        if (now.held !== null) go(now.held);
+        else now.spent += dt;
+        if (now.spent >= HOLD + MOVE) go(now.step === LAST ? 0 : now.step + 1);
+        const ride = easeInOut(clamp((now.spent - HOLD) / MOVE));
+        fills = wires.map((_, i) => (i < now.step ? 1 : i === now.step ? ride : 0));
+      }
+
+      fills.forEach((fill, i) => items[i].style.setProperty('--fill', fill.toFixed(3)));
+      tiles.current.forEach((tile, i) => tile.paint(stateOf(i, now.step), dt, calm.matches));
+      frame = requestAnimationFrame(tick);
+    };
+
+    const io = new IntersectionObserver(([entry]) => {
+      cancelAnimationFrame(frame);
+      if (!entry.isIntersecting) return;
+      last = performance.now();
+      frame = requestAnimationFrame(tick);
+    });
+    io.observe(list);
     return () => {
-      window.removeEventListener('scroll', follow);
-      window.removeEventListener('resize', follow);
+      io.disconnect();
+      cancelAnimationFrame(frame);
     };
-  }, [live, narrow]);
+  }, []);
 
-  const state = (i: number) => (i === step ? 'now' : i < step ? 'done' : 'next');
-  const current = BLOCKS[step];
+  const hold = (i: number | null) => (e: PointerEvent) => {
+    if (e.pointerType !== 'mouse') return;
+    run.current.held = i;
+    run.current.spent = 0;
+  };
+
+  const warm = (i: number) => (e: PointerEvent<HTMLElement>) => {
+    const { left, top, width, height } = e.currentTarget.getBoundingClientRect();
+    tiles.current[i]?.warm((e.clientX - left) / width, (e.clientY - top) / height);
+  };
 
   return (
-    <div ref={ref} className="pf-story">
-      <div aria-hidden className="pf-story-stack">
-        {BLOCKS.map((b, i) => (
-          <div
-            key={i}
-            className="pf-block"
-            data-state={state(i)}
-            style={{ width: b.size, height: b.size, top: b.top, borderRadius: b.radius }}
-          />
-        ))}
-        <div className="pf-packet" style={{ transform: `translateY(${current.top + current.size / 2 - 5}px)` }} />
-      </div>
-      <ol>
-        {MILESTONES.map((m, i) => {
-          const b = BLOCKS[i];
-          const style = {
-            '--mid': `${b.top + b.size / 2}px`,
-            '--line': `${b.line}px`,
-            '--node': `${b.size * NODE}px`,
-          } as CSSProperties;
-          return (
-            <li key={m.title} className={`pf-milestone ${i % 2 ? 'is-right' : 'is-left'}`} data-state={state(i)} style={style}>
-              <span aria-hidden className="pf-node" />
-              <p className="pf-milestone-label">{m.label}</p>
-              <h3>{m.title}</h3>
-              <p className="pf-milestone-desc">{m.desc}</p>
-              {i < BLOCKS.length - 1 && <span aria-hidden className="pf-wire" />}
-            </li>
-          );
-        })}
-      </ol>
-    </div>
+    <ol ref={ref} className="pf-story">
+      {MILESTONES.map((m, i) => (
+        <li key={m.title} className={`pf-milestone ${i % 2 ? 'is-right' : 'is-left'}`} data-state={stateOf(i, step)}>
+          <div aria-hidden className="pf-node" onPointerEnter={hold(i)} onPointerLeave={hold(null)} onPointerMove={warm(i)}>
+            <canvas />
+          </div>
+          <div className="pf-milestone-copy" onPointerEnter={hold(i)} onPointerLeave={hold(null)}>
+            <p className="pf-milestone-label">{m.label}</p>
+            <h3>{m.title}</h3>
+            <p className="pf-milestone-desc">{m.desc}</p>
+          </div>
+          {i < LAST && <span aria-hidden className="pf-wire" />}
+        </li>
+      ))}
+    </ol>
   );
 }

@@ -87,7 +87,7 @@ export const CASE_STUDIES: CaseStudy[] = [
       { caption: 'Selected work', src: image('portfolio-work'), size: [1440, 2514] },
       { caption: 'The stack', src: image('portfolio-stack'), size: [1440, 1481] },
       { caption: 'Experience', src: image('portfolio-experience'), size: [1440, 1065] },
-      { caption: 'DevOps', src: image('portfolio-devops'), size: [1440, 2675] },
+      { caption: 'DevOps', src: image('portfolio-devops'), size: [1440, 2788] },
     ],
   },
 ];
