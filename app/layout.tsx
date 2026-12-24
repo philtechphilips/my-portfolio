@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Script from 'next/script';
 import { DESCRIPTION, NAME, SITE_URL, TITLE } from './data/site';
 
 export const metadata: Metadata = {
@@ -39,7 +40,17 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <body>{children}</body>
+      <body>
+        {children}
+        {/* Sabilytics page views. Tracks client-side route changes on its own. */}
+        <Script
+          async
+          src="https://www.sabilytics.com/script.js"
+          data-site="5gt53bc4fhyc"
+          data-domain="pelumiisola.tech"
+          strategy="afterInteractive"
+        />
+      </body>
     </html>
   );
 }
