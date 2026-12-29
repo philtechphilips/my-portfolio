@@ -139,7 +139,7 @@ export interface Certification {
 export const CERTIFICATIONS: Certification[] = [
   { name: 'AWS Solutions Architect', issuer: 'Associate, Amazon Web Services', badge: '/images/portfolio/badge-aws-saa.png', href: 'https://www.credly.com/badges/c60b09af-5e4b-4e5d-9851-37e54c333225/public_url' },
   // { name: 'Terraform Associate', issuer: 'Associate, HashiCorp', badge: '/images/portfolio/badge-terraform.png' },
-  { name: 'AWS Cloud Practitioner', issuer: 'Foundational, Amazon Web Services', badge: '/images/portfolio/badge-aws-ccp.png' },
+  { name: 'AWS Cloud Practitioner', issuer: 'Foundational, Amazon Web Services', badge: '/images/portfolio/badge-aws-ccp.png', href: 'https://www.credly.com/badges/410f60c3-7b0a-4a37-b758-6c1ab90a8677/public_url' },
 ];
 
 export const EDUCATION = [
