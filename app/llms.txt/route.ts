@@ -29,7 +29,7 @@ export function GET() {
       `- [Terraform on AWS](${TERRAFORM_URL}): infrastructure as code that provisions EC2 instances`,
     ]),
     section('Certifications and education', [
-      ...CERTIFICATIONS.map(({ name, issuer }) => `- ${name} (${issuer})`),
+      ...CERTIFICATIONS.map(({ name, issuer, href }) => `- ${href ? `[${name}](${href})` : name} (${issuer})`),
       ...EDUCATION.map(({ name, tag, detail }) => `- ${name} (${tag}): ${detail}`),
     ]),
     section('What clients say', TESTIMONIALS.map(({ person, role, quote }) => `- ${person}, ${role}: “${quote}”`)),
